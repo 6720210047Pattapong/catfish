@@ -30,11 +30,11 @@
   <a-scene mindar-image="imageTargetSrc: assets/targets.mind; maxTrack: 2"
            color-space="sRGB" renderer="colorManagement: true"
            vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
-    <!-- เตรียมโมเดล GLB ของแมว ปลา และแมวกับหนูให้ a-gltf-model เรียกใช้ -->
+    <!-- เตรียมโมเดล GLB ของแมว ปลา และหนูให้ a-gltf-model เรียกใช้ -->
     <a-assets>
       <a-asset-item id="cat-model" src="assets/cat.glb"></a-asset-item>
       <a-asset-item id="fish-model" src="assets/BarramundiFish.glb"></a-asset-item>
-      <a-asset-item id="cat-mouse-asset" src="assets/fierce_mouse_ar.glb"></a-asset-item>
+      <a-asset-item id="mouse-model" src="assets/fierce_mouse_ar.glb"></a-asset-item>
     </a-assets>
     <!-- ปิด look-controls เพื่อให้มุมมอง AR อิงกล้องและการติดตามภาพ -->
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
@@ -42,10 +42,14 @@
     <a-light type="ambient" intensity="0.7"></a-light>
     <a-light type="directional" intensity="1.2" position="0.5 1 1.5"></a-light>
 
-    <!-- targetIndex: 0 การ์ดที่เหลือ แสดงโมเดลแมวกับหนู -->
+    <!-- targetIndex: 0 การ์ดที่เหลือ แสดงแมวกัดหนูที่นอนตะแคง -->
     <a-entity id="mouse-target" mindar-image-target="targetIndex: 0">
-      <a-gltf-model id="mouse-action" src="#cat-mouse-asset" position="0 -0.14 0.08"
-                    scale="0.32 0.32 0.32" visible="false"></a-gltf-model>
+      <a-entity id="mouse-action" visible="false">
+        <a-gltf-model src="#cat-model" position="0 -0.3 0"
+                      scale="0.5 0.5 0.5"></a-gltf-model>
+        <a-gltf-model src="#mouse-model" position="0.24 -0.08 0.08"
+                      rotation="0 0 90" scale="0.1 0.1 0.1"></a-gltf-model>
+      </a-entity>
     </a-entity>
 
     <!-- targetIndex: 1 คือภาพการ์ดแมวที่คอมไพล์เป็นเป้าหมายลำดับที่สอง
