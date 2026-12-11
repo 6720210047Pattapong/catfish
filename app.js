@@ -3,6 +3,7 @@ const catTarget = document.querySelector('#cat-target');
 const itemTarget = document.querySelector('#item-target');
 const mouseTarget = document.querySelector('#mouse-target');
 const mouseAction = document.querySelector('#mouse-action');
+const fishAction = document.querySelector('#fish-action');
 const catMotion = document.querySelector('#cat-motion');
 const powerRing = document.querySelector('#power-ring');
 const catStatus = document.querySelector('#cat-status');
@@ -31,6 +32,8 @@ function render() {
   mouseAction.setAttribute('visible', state.mouseSeen);
   mouseAction.setAttribute('rotation',
     state.catSeen && state.mouseSeen ? '0 0 90' : '0 0 0');
+  fishAction.setAttribute('rotation',
+    state.catSeen && state.itemSeen ? '180 0 0' : '0 0 0');
   catStatus.textContent = state.catSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   mouseStatus.textContent = state.mouseSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   itemStatus.textContent = state.itemSeen ? 'พบแล้ว' : 'ยังไม่พบ';
@@ -51,8 +54,12 @@ function render() {
     }
   }
 
-  if (powered) {
+  if (powered && state.catSeen && state.itemSeen) {
+    message.textContent = 'แมวได้พลังแล้ว · ปลาตาย';
+  } else if (powered) {
     message.textContent = 'แมวได้พลังแล้ว!';
+  } else if (state.catSeen && state.itemSeen) {
+    message.textContent = 'แมวเจอปลาแล้ว · ปลาตาย';
   } else if (state.catSeen && state.mouseSeen) {
     message.textContent = 'แมวเจอหนูแล้ว · หนูตาย';
   } else if (state.mouseSeen) {

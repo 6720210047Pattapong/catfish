@@ -68,8 +68,10 @@
     <!-- targetIndex: 2 คือภาพการ์ดปลาที่คอมไพล์เป็นเป้าหมายลำดับที่สาม
          app.js ฟังเหตุการณ์ของการ์ดใบนี้ผ่าน id="item-target" -->
     <a-entity id="item-target" mindar-image-target="targetIndex: 2">
-      <a-gltf-model src="#fish-model" position="0 0 0.08" rotation="0 90 0"
-                    scale="1 1 1"></a-gltf-model>
+      <a-entity id="fish-action" position="0 0.143 0.08">
+        <a-gltf-model src="#fish-model" position="0 -0.143 0" rotation="0 90 0"
+                      scale="1 1 1"></a-gltf-model>
+      </a-entity>
     </a-entity>
   </a-scene>
   <!-- โหลดหลังประกาศองค์ประกอบทั้งหมด app.js จึงหา id ได้และเชื่อมเหตุการณ์กับเงื่อนไข TODO -->
