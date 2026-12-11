@@ -29,7 +29,7 @@ function shouldPowerCat() {
 function render() {
   // หน้าเดโม (?demo) ใช้เงื่อนไขที่เตรียมไว้ URL ปกติเรียก shouldPowerCat() ที่นิสิตเติม
   const nextPowered = demoMode ? state.catSeen && state.itemSeen : shouldPowerCat();
-  const fishKilled = state.itemSeen && (state.catSeen || state.mouseSeen);
+  const fishKilled = state.itemSeen && state.catSeen;
   mouseAction.setAttribute('visible', state.mouseSeen);
   mouseAction.setAttribute('rotation',
     state.catSeen && state.mouseSeen ? '0 0 90' : '0 0 0');
@@ -60,7 +60,7 @@ function render() {
   } else if (powered) {
     message.textContent = 'แมวได้พลังแล้ว!';
   } else if (fishKilled) {
-    message.textContent = `${state.catSeen ? 'แมว' : 'หนู'}เจอปลาแล้ว · ปลาตาย`;
+    message.textContent = 'แมวเจอปลาแล้ว · ปลาตาย';
   } else if (state.catSeen && state.mouseSeen) {
     message.textContent = 'แมวเจอหนูแล้ว · หนูตาย';
   } else if (state.mouseSeen) {
