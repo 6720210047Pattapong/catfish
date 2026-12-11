@@ -42,8 +42,8 @@
     <a-light type="ambient" intensity="0.7"></a-light>
     <a-light type="directional" intensity="1.2" position="0.5 1 1.5"></a-light>
 
-    <!-- targetIndex: 0 การ์ดหนู แสดงหนูปกติ และล้มตะแคงเมื่อพบการ์ดแมว -->
-    <a-entity id="mouse-target" mindar-image-target="targetIndex: 0">
+    <!-- targetIndex: 2 การ์ดหนู แสดงหนูปกติ และล้มตะแคงเมื่อพบการ์ดแมว -->
+    <a-entity id="mouse-target" mindar-image-target="targetIndex: 2">
       <a-entity id="mouse-action" position="0 0.204 0.08" visible="false">
         <a-gltf-model src="#mouse-model" position="0 -0.344 0"
                       scale="0.32 0.32 0.32"></a-gltf-model>
@@ -65,9 +65,9 @@
       </a-entity>
     </a-entity>
 
-    <!-- targetIndex: 2 คือภาพการ์ดปลาที่คอมไพล์เป็นเป้าหมายลำดับที่สาม
+    <!-- targetIndex: 0 คือภาพการ์ดปลาที่คอมไพล์เป็นเป้าหมายลำดับแรก
          app.js ฟังเหตุการณ์ของการ์ดใบนี้ผ่าน id="item-target" -->
-    <a-entity id="item-target" mindar-image-target="targetIndex: 2">
+    <a-entity id="item-target" mindar-image-target="targetIndex: 0">
       <a-entity id="fish-action" position="0 0.143 0.08">
         <a-gltf-model src="#fish-model" position="0 -0.143 0" rotation="0 90 0"
                       scale="1 1 1"></a-gltf-model>
