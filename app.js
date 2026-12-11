@@ -6,6 +6,7 @@ const mouseAction = document.querySelector('#mouse-action');
 const catMotion = document.querySelector('#cat-motion');
 const powerRing = document.querySelector('#power-ring');
 const catStatus = document.querySelector('#cat-status');
+const mouseStatus = document.querySelector('#mouse-status');
 const itemStatus = document.querySelector('#item-status');
 const message = document.querySelector('#message');
 
@@ -14,8 +15,7 @@ const demoMode = new URLSearchParams(location.search).has('demo');
 const state = {
   catSeen: false,
   itemSeen: false,
-  mouseSeen: false,
-  mouseSeenAfterCat: false
+  mouseSeen: false
 };
 let powered = false;
 
@@ -28,9 +28,11 @@ function shouldPowerCat() {
 function render() {
   // หน้าเดโม (?demo) ใช้เงื่อนไขที่เตรียมไว้ URL ปกติเรียก shouldPowerCat() ที่นิสิตเติม
   const nextPowered = demoMode ? state.catSeen && state.itemSeen : shouldPowerCat();
-  mouseAction.setAttribute('visible',
-    state.catSeen && state.mouseSeen && state.mouseSeenAfterCat);
+  mouseAction.setAttribute('visible', state.mouseSeen);
+  mouseAction.setAttribute('rotation',
+    state.catSeen && state.mouseSeen ? '0 0 90' : '0 0 0');
   catStatus.textContent = state.catSeen ? 'พบแล้ว' : 'ยังไม่พบ';
+  mouseStatus.textContent = state.mouseSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   itemStatus.textContent = state.itemSeen ? 'พบแล้ว' : 'ยังไม่พบ';
 
   if (nextPowered !== powered) {
@@ -51,6 +53,10 @@ function render() {
 
   if (powered) {
     message.textContent = 'แมวได้พลังแล้ว!';
+  } else if (state.catSeen && state.mouseSeen) {
+    message.textContent = 'แมวเจอหนูแล้ว · หนูตาย';
+  } else if (state.mouseSeen) {
+    message.textContent = 'พบหนูแล้ว · รอการ์ดแมว';
   } else if (state.catSeen && state.itemSeen) {
     message.textContent = 'พบทั้งสองใบแล้ว · เติม TODO ให้แมวตอบสนอง';
   } else if (state.catSeen) {
@@ -80,7 +86,6 @@ watchTarget(catTarget, 'catSeen');
 watchTarget(itemTarget, 'itemSeen');
 mouseTarget.addEventListener('targetFound', () => {
   state.mouseSeen = true;
-  if (state.catSeen) state.mouseSeenAfterCat = true;
   render();
 });
 mouseTarget.addEventListener('targetLost', () => {
