@@ -1,6 +1,8 @@
 const scene = document.querySelector('a-scene');
 const catTarget = document.querySelector('#cat-target');
 const itemTarget = document.querySelector('#item-target');
+const mouseTarget = document.querySelector('#mouse-target');
+const mouseAction = document.querySelector('#mouse-action');
 const catMotion = document.querySelector('#cat-motion');
 const powerRing = document.querySelector('#power-ring');
 const catStatus = document.querySelector('#cat-status');
@@ -8,8 +10,13 @@ const itemStatus = document.querySelector('#item-status');
 const message = document.querySelector('#message');
 
 const demoMode = new URLSearchParams(location.search).has('demo');
-// เก็บสถานะการ์ดแยกกัน ทำให้ส่องใบไหนก่อนก็ได้
-const state = { catSeen: false, itemSeen: false };
+//เก็บสถานะการ์ดแยกกัน ทำให้ส่องใบไหนก่อนก็ได้
+const state = {
+  catSeen: false,
+  itemSeen: false,
+  mouseSeen: false,
+  mouseSeenAfterCat: false
+};
 let powered = false;
 
 function shouldPowerCat() {
@@ -21,6 +28,8 @@ function shouldPowerCat() {
 function render() {
   // หน้าเดโม (?demo) ใช้เงื่อนไขที่เตรียมไว้ URL ปกติเรียก shouldPowerCat() ที่นิสิตเติม
   const nextPowered = demoMode ? state.catSeen && state.itemSeen : shouldPowerCat();
+  mouseAction.setAttribute('visible',
+    state.catSeen && state.mouseSeen && state.mouseSeenAfterCat);
   catStatus.textContent = state.catSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   itemStatus.textContent = state.itemSeen ? 'พบแล้ว' : 'ยังไม่พบ';
 
@@ -53,7 +62,7 @@ function render() {
   }
 }
 
-// key ระบุว่าจะอัปเดต catSeen หรือ itemSeen ตามการ์ดที่ส่งเข้ามา
+//key ระบุว่าจะอัปเดต catSeen หรือ itemSeen ตามการ์ดที่ส่งเข้ามา
 function watchTarget(target, key) {
   // พบการ์ดใบนี้ ให้ตั้งสถานะเป็น true แล้วตรวจเงื่อนไขทั้งคู่อีกครั้ง
   target.addEventListener('targetFound', () => {
@@ -69,6 +78,15 @@ function watchTarget(target, key) {
 
 watchTarget(catTarget, 'catSeen');
 watchTarget(itemTarget, 'itemSeen');
+mouseTarget.addEventListener('targetFound', () => {
+  state.mouseSeen = true;
+  if (state.catSeen) state.mouseSeenAfterCat = true;
+  render();
+});
+mouseTarget.addEventListener('targetLost', () => {
+  state.mouseSeen = false;
+  render();
+});
 scene.addEventListener('arReady', render);
 scene.addEventListener('arError', () => {
   message.textContent = 'เปิด AR ไม่ได้ · ใช้ HTTPS/localhost และตรวจสิทธิ์กล้องกับไฟล์ .mind';
